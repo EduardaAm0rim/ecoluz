@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoLuz · Eficiência energética e conforto térmico</title>
+<meta name="claude:search" content="Site do projeto de extensão EcoLuz (Univali, Engenharia de Computação, Itajaí/SC). Traz calculadora de consumo por aparelho, simulador da conta com alerta dos 80 kWh da Tarifa Social, checklist de segurança elétrica e dicas de conforto térmico. Visual limpo e sóbrio, em verde e branco, pensado para celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;700;800&family=Wix+Madefor+Text:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fcfbf8;--tint:#f4f2ec;--surface:#fff;--ink:#141414;--mute:#5d5d57;--acc:#2a5c48;--acc-ink:#fff;--line:#e3e0d6;--warn:#8a5a00;--warnbg:#fbf3df;--okbg:#e4f2ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--tint:#15231d;--surface:#15231d;--ink:#e9efeb;--mute:#9aaaa2;--acc:#4fc4a0;--acc-ink:#07261d;--line:#25382f;--warn:#f0c46a;--warnbg:#2c2614;--okbg:#14332a}}
+:root[data-theme="dark"]{--bg:#0f1a16;--tint:#15231d;--surface:#15231d;--ink:#e9efeb;--mute:#9aaaa2;--acc:#4fc4a0;--acc-ink:#07261d;--line:#25382f;--warn:#f0c46a;--warnbg:#2c2614;--okbg:#14332a}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Wix Madefor Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.025em;font-family:"Wix Madefor Display","Wix Madefor Text",system-ui,sans-serif}
+h2{font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700;letter-spacing:-.005em;margin-bottom:.3rem}
+p{margin:0 0 .9rem;max-width:64ch}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section.t{background:var(--tint)}
+.split{display:grid;grid-template-columns:260px 1fr;gap:48px}
+.split>header p{color:var(--mute);font-size:.95rem;margin-top:.8rem}
+.mute,.small{color:var(--mute)}.small{font-size:.88rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{padding-top:26px}
+.logo{display:inline-block;font:800 1.35rem "Wix Madefor Display",sans-serif;letter-spacing:-.03em;text-decoration:none;padding:6px 10px;margin-left:-10px;background:var(--tint)}
+.links{display:flex;justify-content:space-between;gap:28px;margin:52px 0 0;overflow-x:auto;scrollbar-width:none;font-size:1.05rem}
+.links a{text-decoration:none;white-space:nowrap;padding:2px 0}.links a:hover,.links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:40px;border:0;padding:0}
+.hero .txt{padding:96px 48px 72px 36px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-size:clamp(2.8rem,6.2vw,5.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.hero .lead{font-size:1.4rem;color:var(--mute);max-width:30ch;margin:28px 0 40px;line-height:1.45}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:36px}
+.btn{display:inline-block;font-size:1.1rem;text-decoration:none}
+.btn.p{background:var(--acc);color:var(--acc-ink);padding:22px 36px}
+.btn.l{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.panel{background:var(--acc);color:var(--acc-ink);padding:56px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:520px}
+.panel small{font-size:.95rem;opacity:.8}
+.panel .big{font:800 clamp(4rem,9vw,7.5rem)/.95 "Wix Madefor Display",sans-serif;letter-spacing:-.05em;margin:14px 0 8px}
+.panel p{max-width:30ch;font-size:1.15rem;opacity:.92}
+.pbar{height:8px;background:rgba(255,255,255,.22);margin:28px 0 10px}.pbar i{display:block;height:100%;width:100%;background:var(--acc-ink)}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.3);margin-top:40px}
+.facts div{padding:20px 0 0}.facts div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.3)}
+.facts b{display:block;font:800 2.4rem "Wix Madefor Display",sans-serif;letter-spacing:-.03em}
+.facts span{font-size:.92rem;opacity:.85}
+.meta{padding:20px 36px;font-size:.88rem;color:var(--mute);border-bottom:1px solid var(--line)}
+.list{margin:0;padding:0;list-style:none}
+.list li{padding:18px 0;border-top:1px solid var(--line)}.list li:first-child{border-top:0;padding-top:0}
+.list li p{margin:0;color:var(--mute)}
+.goal{border-left:3px solid var(--acc);padding:2px 0 2px 20px;margin:0 0 28px;font-size:1.1rem;max-width:60ch}
+.oe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.oe div{padding:16px;font-size:.92rem;border-left:1px solid var(--line)}.oe div:first-child{border-left:0}
+.oe b{display:block;color:var(--acc);font-size:.85rem;margin-bottom:4px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;padding:16px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li::before{content:counter(s);color:var(--acc);font-weight:600}
+.steps b{display:block;font-weight:600}.steps span{color:var(--mute)}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+.row{display:grid;grid-template-columns:1.6fr .8fr .8fr .8fr 36px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.row.h{font-size:.8rem;color:var(--mute);font-weight:500}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+button{font:inherit;cursor:pointer;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--mute);padding:8px}
+button.add{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);margin-top:16px;font-weight:700;padding:14px 24px;border-radius:0}
+.res{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:24px;border-top:1px solid var(--line)}
+.res div{padding:18px 16px 0 0}.res div+div{padding-left:20px;border-left:1px solid var(--line)}
+.res strong{display:block;font-size:1.9rem;font-weight:600;letter-spacing:-.03em}
+.res small{color:var(--mute);font-size:.85rem}
+.bar{height:6px;border-radius:99px;background:var(--tint);overflow:hidden;margin:20px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+.alert{margin-top:20px;padding:14px 16px;border-radius:6px;background:var(--warnbg);color:var(--warn);font-weight:500;font-size:.95rem}
+.alert.ok{background:var(--okbg);color:var(--acc)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fields label{font-size:.88rem;color:var(--mute);display:grid;gap:6px}
+label.t{display:flex;gap:10px;align-items:center;margin:16px 0 0;font-size:.95rem}
+label.t input{width:auto;accent-color:var(--acc)}
+.chk{list-style:none;padding:0;margin:0}
+.chk label{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk li:first-child label{border-top:0;padding-top:0}
+.chk input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--acc)}
+.tips{columns:2 260px;column-gap:40px;padding-left:1.1rem;margin:0}.tips li{margin-bottom:12px;break-inside:avoid}
+.tips li::marker{color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:.82rem}
+tfoot td{font-weight:600;border-bottom:0}
+.scroll{overflow-x:auto}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-top:1px solid var(--line);margin:0 0 20px}
+.nums div{padding:20px 16px 0 0;font-size:.92rem;color:var(--mute)}
+.nums b{display:block;font-size:2.2rem;font-weight:600;letter-spacing:-.03em;color:var(--acc);line-height:1.1}
+.sub{margin-top:56px}.sub>h3{margin-bottom:14px}
+.refs{font-size:.88rem;color:var(--mute);padding-left:1.1rem;margin:0}.refs li{margin-bottom:8px}
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+@media (max-width:760px){section{padding:60px 0}.wrap{padding:0 22px}.hero{grid-template-columns:1fr;margin-top:24px}.hero .txt{padding:48px 22px 48px}.panel{padding:40px 22px;min-height:0}.meta{padding:18px 22px}.links{gap:22px;margin-top:32px}.split{grid-template-columns:1fr;gap:28px}
+.row{grid-template-columns:1fr 1fr 1fr 36px}.row>:first-child{grid-column:1/-1}.row.h{display:none}.fields{grid-template-columns:1fr}.oe div{border-left:0;border-top:1px solid var(--line)}.oe div:first-child{border-top:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#topo">EcoLuz</a>
+<div class="links"><a href="#topo" aria-current="page">Início</a><a href="#projeto">Projeto</a><a href="#calculadora">Calculadora</a><a href="#conta">Conta de luz</a><a href="#seguranca">Segurança</a><a href="#conforto">Conforto</a><a href="#extensao">Extensão</a></div></div></nav>
+
+<header class="hero" id="topo">
+<div class="txt"><h1>EcoLuz: energia e conforto para todos</h1>
+<p class="lead">Uma plataforma comunitária que ajuda famílias de Itajaí/SC a entender a conta de luz e deixar a casa mais fresca.</p>
+<div class="btns"><a class="btn p" href="#calculadora">Calcular consumo</a><a class="btn l" href="#conta">Ver Tarifa Social</a></div></div>
+<div class="panel"><div><small>Tarifa Social de Energia</small><div class="big">80 kWh</div><p>por mês com 100% de desconto para famílias de baixa renda do CadÚnico.</p>
+<div class="pbar" aria-hidden="true"><i></i></div></div>
+<div class="facts"><div><b>30</b><span>famílias participantes</span></div><div><b>4</b><span>oficinas práticas</span></div></div></div>
+</header>
+<p class="meta">Projeto de Extensão (PCEU) · Engenharia de Computação · Escola Politécnica, Univali · Bairro Cordeiros, Itajaí/SC</p>
+
+<section id="projeto" class="t"><div class="wrap split">
+<header><h2>Por que o EcoLuz existe</h2><p>A conta de luz pesa na renda de quem tem orçamento apertado, e falta orientação para reduzir o consumo.</p></header>
+<ul class="list">
+<li><h3>Orçamento apertado</h3><p>A conta de luz pesa na renda das famílias.</p></li>
+<li><h3>Casas quentes</h3><p>Pouca ventilação aumenta o uso de ventiladores.</p></li>
+<li><h3>Falta de orientação</h3><p>Dificuldade para ler a fatura, ver riscos elétricos e conhecer a Tarifa Social.</p></li>
+<li><h3>Por que site e cartilha</h3><p>O site calcula e lembra; a cartilha impressa garante acesso a quem tem pouca internet.</p></li></ul>
+</div></section>
+
+<section id="objetivos"><div class="wrap split">
+<header><h2>Objetivos</h2></header>
+<div><p class="goal">Capacitar ao menos 30 famílias em eficiência energética e conforto térmico de baixo custo, com uma plataforma web, uma cartilha e oficinas práticas.</p>
+<div class="oe"><div><b>OE1</b>Diagnóstico participativo</div><div><b>OE2</b>Plataforma feita com os moradores</div><div><b>OE3</b>Cartilha impressa com QR code</div><div><b>OE4</b>Quatro oficinas, incluindo Tarifa Social</div><div><b>OE5</b>Avaliação e devolutiva</div></div></div>
+</div></section>
+
+<section id="calculadora" class="t"><div class="wrap split">
+<header><h2>Calculadora de consumo</h2><p>Veja quanto cada aparelho gasta por mês. Ajuste a potência e as horas de uso; para valores exatos, use um medidor de tomada.</p></header>
+<div class="tool">
+<div class="row h"><span>Aparelho</span><span>Potência (W)</span><span>Horas/dia</span><span>Quantidade</span><span></span></div>
+<div id="rows"></div>
+<button class="add" id="addRow" type="button">Adicionar aparelho</button>
+<div class="res">
+<div><small>Consumo estimado</small><strong id="kwh">0 kWh</strong><small>por mês</small></div>
+<div><small>Maior gasto</small><strong id="top" style="font-size:1.4rem;padding-top:6px">—</strong><small id="topv"></small></div></div>
+<p class="small" style="margin:18px 0 0">Valores iniciais são médias de referência e variam conforme modelo e idade do aparelho.</p>
+</div></div></section>
+
+<section id="conta"><div class="wrap split">
+<header><h2>Conta de luz e Tarifa Social</h2><p>Famílias do CadÚnico têm 100% de desconto nos primeiros 80 kWh por mês (Lei nº 12.212/2010, alterada pela Lei nº 15.235/2025).</p></header>
+<div class="tool">
+<div class="fields">
+<label>Consumo mensal (kWh)<input id="cons" type="number" min="0" step="1" inputmode="decimal"></label>
+<label>Tarifa (R$/kWh)<input id="tar" type="number" min="0" step="0.01" value="0.85" inputmode="decimal"></label></div>
+<label class="t"><input type="checkbox" id="soc" checked> Minha família é elegível à Tarifa Social</label>
+<div class="bar" aria-hidden="true"><i id="fill"></i></div>
+<small class="small" id="barl"></small>
+<div class="res"><div><small>Energia cobrada</small><strong id="cob">—</strong><small>kWh sem desconto</small></div><div><small>Valor estimado</small><strong id="val">—</strong><small>sem impostos e taxas</small></div></div>
+<div class="alert" id="alr"></div>
+<p class="small" style="margin:16px 0 0">Estimativa. A tarifa inicial é só um exemplo: confira o valor por kWh na sua fatura da Celesc. Dúvidas sobre elegibilidade? Procure o CRAS de Itajaí.</p>
+</div></div></section>
+
+<section id="seguranca" class="t"><div class="wrap split">
+<header><h2>Segurança elétrica</h2><p>Marque o que você já verificou em casa. O que ficar sem marcar é a sua lista de tarefas.</p></header>
+<div><ul class="chk" id="chk"></ul><div class="alert ok" id="chkres"></div></div>
+</div></section>
+
+<section id="conforto"><div class="wrap split">
+<header><h2>Casa mais fresca</h2><p>Ventilação passiva no lugar do uso intensivo de aparelhos: o mesmo conforto com menos energia.</p></header>
+<ul class="tips">
+<li>Abra janelas em lados opostos da casa nas horas mais frescas, para o ar circular.</li>
+<li>Feche cortinas ou persianas onde o sol bate direto durante a tarde.</li>
+<li>Use o ventilador só quando houver gente no cômodo, na menor velocidade que resolva.</li>
+<li>Evite secar roupa dentro dos cômodos de dormir: a umidade aumenta a sensação de calor.</li>
+<li>Plantas e sombra do lado de fora da parede mais quente ajudam a baixar a temperatura.</li>
+<li>Lâmpadas de LED esquentam menos e gastam muito menos que as antigas.</li>
+<li>Tire da tomada aparelhos que ficam em espera quando não estiver usando.</li>
+<li>Combine uma meta pequena por família no plano de ação e acompanhe na próxima fatura.</li></ul>
+</div></section>
+
+<section id="extensao" class="t"><div class="wrap split">
+<header><h2>Como o projeto funciona</h2></header>
+<div>
+<ol class="steps">
+<li><div><b>Escuta e diagnóstico</b><span>Conversas e questionários com famílias e lideranças.</span></div></li>
+<li><div><b>Plataforma e cartilha</b><span>Criadas e testadas com os moradores.</span></div></li>
+<li><div><b>Oficinas</b><span>Quatro encontros: conta de luz, aparelhos e medidor, segurança elétrica e conforto térmico.</span></div></li>
+<li><div><b>Plano de ação</b><span>Uma meta por família, no site ou no papel.</span></div></li>
+<li><div><b>Avaliação</b><span>Contato após 30 dias e devolutiva à comunidade.</span></div></li></ol>
+
+<div class="sub"><h3>Cronograma</h3>
+<div class="scroll"><table><thead><tr><th>Mês</th><th>Atividade</th><th>Quem</th><th>Onde</th></tr></thead><tbody>
+<tr><td>1</td><td>Diagnóstico e escuta (OE1)</td><td>Acadêmica e liderança</td><td>Centro e casas</td></tr>
+<tr><td>2</td><td>Plataforma e cartilha validadas (OE2, OE3)</td><td>Acadêmica e moradores</td><td>Univali e Centro</td></tr>
+<tr><td>3</td><td>Quatro oficinas e Tarifa Social (OE4)</td><td>Acadêmica</td><td>Centro Comunitário</td></tr>
+<tr><td>4</td><td>Avaliação, devolutiva e relatório (OE5)</td><td>Acadêmica e liderança</td><td>Centro Comunitário</td></tr></tbody></table></div></div>
+
+<div class="sub"><h3>Metas de avaliação</h3>
+<div class="nums"><div><b>30</b>famílias em 2 ou mais oficinas</div><div><b>+30%</b>na média de acertos do pré/pós-teste</div><div><b>25</b>planos de ação preenchidos</div><div><b>4,0+</b>de satisfação (escala 1 a 5)</div></div>
+<p class="mute">Após 30 dias: ao menos 60% das famílias relatam mudança de hábito ou correção de um risco elétrico, e ao menos 20 usam a calculadora.</p></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<header><h2>Alinhamento</h2><p>Políticas públicas, ODS e Declaração Universal dos Direitos Humanos.</p></header>
+<div>
+<ul class="list">
+<li><h3>Procel</h3><p>Programa Nacional de Conservação de Energia Elétrica.</p></li>
+<li><h3>Lei nº 9.795/1999</h3><p>Política Nacional de Educação Ambiental.</p></li>
+<li><h3>Tarifa Social</h3><p>Lei nº 12.212/2010, alterada pela Lei nº 15.235/2025.</p></li>
+<li><h3>DUDH, artigos 25, 26 e 27</h3><p>Habitação adequada, direito à educação e participação nos benefícios do progresso científico.</p></li></ul>
+<div class="sub scroll"><table><thead><tr><th>ODS</th><th>Meta</th><th>Ação do projeto</th></tr></thead><tbody>
+<tr><td>4 Educação de qualidade</td><td>4.7</td><td>Oficinas, cartilha e plataforma</td></tr>
+<tr><td>7 Energia limpa e acessível</td><td>7.1 e 7.3</td><td>Calculadora, leitura da fatura e Tarifa Social</td></tr>
+<tr><td>11 Cidades sustentáveis</td><td>11.1</td><td>Segurança elétrica e conforto na moradia</td></tr>
+<tr><td>12 Consumo responsável</td><td>12.8</td><td>Plano de ação familiar e informação acessível</td></tr></tbody></table></div>
+</div></div></section>
+
+<section class="t"><div class="wrap split">
+<header><h2>Equipe e parcerias</h2></header>
+<div>
+<ul class="list">
+<li><h3>Univali</h3><p>NID Escola Politécnica, proponente do projeto.</p></li>
+<li><h3>Centro Comunitário</h3><p>Bairro Cordeiros: espaço e mobilização (a confirmar).</p></li>
+<li><h3>A consultar</h3><p>Celesc e CRAS de Itajaí (CadÚnico e Tarifa Social).</p></li>
+<li><h3>Equipe</h3><p>Eduarda Mendes Amorim (Engenharia de Computação): planejamento, diagnóstico, plataforma, cartilha, oficinas e relatório. Orientação: Prof. José Matarezi. Disciplina PCEU, Turma 1.</p></li></ul>
+<div class="sub"><h3>Orçamento previsto</h3>
+<div class="scroll"><table><thead><tr><th>Item</th><th>Qtd.</th><th>Unitário</th><th>Total</th></tr></thead><tbody>
+<tr><td>Medidor de tomada (wattímetro)</td><td>2</td><td>R$ 50,00</td><td>R$ 100,00</td></tr>
+<tr><td>Impressão colorida da cartilha</td><td>100</td><td>R$ 3,00</td><td>R$ 300,00</td></tr>
+<tr><td>Cartazes, convites e materiais</td><td>1 lote</td><td>R$ 100,00</td><td>R$ 100,00</td></tr>
+<tr><td>Hospedagem da plataforma (gratuita)</td><td>1</td><td>R$ 0,00</td><td>R$ 0,00</td></tr></tbody>
+<tfoot><tr><td colspan="3">Total</td><td>R$ 500,00</td></tr></tfoot></table></div></div>
+</div></div></section>
+
+<section><div class="wrap split">
+<header><h2>Referências</h2></header>
+<ul class="refs">
+<li>BRASIL. MMA. Projeto Político Pedagógico aplicado a Centros de Educação Ambiental e Salas Verdes. Brasília, 2005.</li>
+<li>BRASIL. Lei nº 9.795/1999; Lei nº 12.212/2010; Lei nº 15.235/2025.</li>
+<li>CARVALHO, I. C. M. Educação ambiental: a formação do sujeito ecológico. São Paulo: Cortez, 2004.</li>
+<li>FREIRE, P. Extensão ou comunicação? Rio de Janeiro: Paz e Terra, 1983.</li>
+<li>FREIRE, P. Pedagogia do oprimido. Rio de Janeiro: Paz e Terra, 1987.</li>
+<li>LAYRARGUES, P. P. Muito além da natureza. In: LOUREIRO, C. F. B. et al. (org.). Pensamento complexo, dialética e educação ambiental. São Paulo: Cortez, 2006.</li>
+<li>ONU. Agenda 2030 (2015); Declaração Universal dos Direitos Humanos (1948).</li></ul>
+</div></section>
+
+<footer><div class="wrap">EcoLuz · PCEU · NID Escola Politécnica · Univali · Itajaí/SC. As ferramentas deste site são estimativas educativas e não substituem a fatura nem a avaliação de um eletricista.</div></footer>
+
+<script>
+(function(){
+var D=[["Ventilador",70,8,1],["Geladeira",60,24,1],["Chuveiro elétrico",4500,0.5,1],["Lâmpada de LED",9,5,4],["Televisão",90,5,1],["Ferro de passar",1000,0.4,1]];
+var rows=document.getElementById("rows"),fmt=function(n,d){return n.toLocaleString("pt-BR",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+function addRow(d){var r=document.createElement("div");r.className="row";
+r.innerHTML='<input aria-label="Aparelho"><input aria-label="Potência em watts" type="number" min="0" inputmode="decimal" value="'+d[1]+'"><input aria-label="Horas por dia" type="number" min="0" max="24" step="0.1" inputmode="decimal" value="'+d[2]+'"><input aria-label="Quantidade" type="number" min="0" inputmode="numeric" value="'+d[3]+'"><button type="button" aria-label="Remover aparelho">✕</button>';
+r.querySelector("input").value=d[0];
+r.querySelector("button").onclick=function(){r.remove();calc()};r.oninput=calc;rows.appendChild(r)}
+var manual=false,cons=document.getElementById("cons");
+function calc(){var t=0,top=["",0];[].forEach.call(rows.children,function(r){var i=r.querySelectorAll("input"),k=(+i[1].value||0)*(+i[2].value||0)*(+i[3].value||0)*30/1000;t+=k;if(k>top[1])top=[i[0].value,k]});
+document.getElementById("kwh").textContent=fmt(t,1)+" kWh";document.getElementById("top").textContent=top[0]||"—";document.getElementById("topv").textContent=top[1]?fmt(top[1],1)+" kWh por mês ("+fmt(top[1]/(t||1)*100)+"%)":"";
+if(!manual){cons.value=Math.round(t);sim()}}
+function sim(){var c=+cons.value||0,tar=+document.getElementById("tar").value||0,s=document.getElementById("soc").checked,free=s?Math.min(c,80):0,pay=c-free,
+p=Math.min(100,c/80*100);document.getElementById("fill").style.width=p+"%";
+document.getElementById("barl").textContent=s?fmt(Math.min(c,80))+" de 80 kWh com desconto total":"Sem Tarifa Social: todo o consumo é cobrado";
+document.getElementById("cob").textContent=fmt(pay)+" kWh";document.getElementById("val").textContent="R$ "+fmt(pay*tar,2);
+var a=document.getElementById("alr");
+if(!s){a.className="alert";a.textContent="Se a sua família está no CadÚnico, pergunte no CRAS de Itajaí se pode receber a Tarifa Social."}
+else if(c<=80){a.className="alert ok";a.textContent="Seu consumo está dentro dos 80 kWh: a energia fica sem custo pela Tarifa Social. Restam "+fmt(80-c)+" kWh de folga."}
+else{a.className="alert";a.textContent="Atenção: você passou "+fmt(c-80)+" kWh dos 80 kWh. Reduzir esse excesso, por exemplo no maior gasto da calculadora, é o caminho mais rápido de economia."}}
+cons.oninput=function(){manual=true;sim()};document.getElementById("tar").oninput=sim;document.getElementById("soc").onchange=sim;
+document.getElementById("addRow").onclick=function(){addRow(["Novo aparelho",100,1,1]);calc()};
+D.forEach(addRow);calc();
+var C=["Os fios e tomadas não estão quentes, derretidos ou com marcas de queimado.","Não uso “benjamins” ou extensões ligando vários aparelhos de alto consumo na mesma tomada.","O chuveiro tem fio grosso e adequado, sem emendas feitas com fita isolante.","Os fios da casa não estão expostos, descascados ou ao alcance de crianças.","Tomadas e interruptores estão firmes, sem faíscas ou choques leves.","Não faço ligações diretas na rede (“gato”): é perigoso e é crime.","Sei onde fica o disjuntor geral e como desligá-lo em emergência.","Aparelhos molhados ou com cabos danificados não ficam ligados."];
+var ul=document.getElementById("chk");
+C.forEach(function(t){var l=document.createElement("li");l.innerHTML='<label><input type="checkbox"><span></span></label>';l.querySelector("span").textContent=t;l.querySelector("input").onchange=res;ul.appendChild(l)});
+function res(){var n=ul.querySelectorAll("input:checked").length,e=document.getElementById("chkres");
+e.className="alert"+(n===C.length?" ok":"");e.textContent=n===C.length?"Tudo certo! Continue de olho nesses pontos de tempos em tempos.":n+" de "+C.length+" itens verificados. Resolva os pendentes e, se houver risco, chame um eletricista."}
+res();
+})();
+</script>
+</body>
+</html>
