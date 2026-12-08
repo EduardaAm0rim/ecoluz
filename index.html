@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EcoLuz · Eficiência energética e conforto térmico</title>
-<meta name="claude:search" content="Site do projeto de extensão EcoLuz (Univali, Engenharia de Computação, Itajaí/SC). Traz calculadora de consumo por aparelho, simulador da conta com alerta dos 80 kWh da Tarifa Social, checklist de segurança elétrica e dicas de conforto térmico. Visual limpo e sóbrio, em verde e branco, pensado para celular.">
+<meta name="claude:search" content="Site do projeto de extensão EcoLuz (Univali, Engenharia de Computação, Itajaí/SC). Traz calculadora de consumo por aparelho, simulador da conta com alerta dos 80 kWh da Tarifa Social, checklist de segurança elétrica, dicas de conforto térmico e a cartilha em PDF com QR code do site. Visual limpo e sóbrio, em verde e branco, pensado para celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;700;800&family=Wix+Madefor+Text:wght@400;500;700&display=swap">
 <style>
@@ -45,7 +45,11 @@ nav .wrap{padding-top:26px}
 .panel small{font-size:.95rem;opacity:.8}
 .panel .big{font:800 clamp(4rem,9vw,7.5rem)/.95 "Wix Madefor Display",sans-serif;letter-spacing:-.05em;margin:14px 0 8px}
 .panel p{max-width:30ch;font-size:1.15rem;opacity:.92}
-.pbar{height:8px;background:rgba(255,255,255,.22);margin:28px 0 10px}.pbar i{display:block;height:100%;width:100%;background:var(--acc-ink)}
+.pl{list-style:none;margin:36px 0 0;padding:0;border-bottom:1px solid rgba(255,255,255,.3)}
+.pl li{border-top:1px solid rgba(255,255,255,.3)}
+.pl a{display:flex;justify-content:space-between;gap:16px;padding:15px 0;text-decoration:none;font-size:1.05rem}
+.pl a:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.pl a span:last-child{opacity:.7}
 .facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(255,255,255,.3);margin-top:40px}
 .facts div{padding:20px 0 0}.facts div+div{padding-left:24px;border-left:1px solid rgba(255,255,255,.3)}
 .facts b{display:block;font:800 2.4rem "Wix Madefor Display",sans-serif;letter-spacing:-.03em}
@@ -95,25 +99,31 @@ tfoot td{font-weight:600;border-bottom:0}
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-top:1px solid var(--line);margin:0 0 20px}
 .nums div{padding:20px 16px 0 0;font-size:.92rem;color:var(--mute)}
 .nums b{display:block;font-size:2.2rem;font-weight:600;letter-spacing:-.03em;color:var(--acc);line-height:1.1}
+.qrbox{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.qr{width:210px;height:210px;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.qr svg{display:block;width:100%;height:100%}
+.qrbox .btns{margin-top:22px;gap:28px}
+.qrbox .btn.p{padding:16px 26px;font-size:1rem}
 .sub{margin-top:56px}.sub>h3{margin-bottom:14px}
 .refs{font-size:.88rem;color:var(--mute);padding-left:1.1rem;margin:0}.refs li{margin-bottom:8px}
 footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
 @media (max-width:760px){section{padding:60px 0}.wrap{padding:0 22px}.hero{grid-template-columns:1fr;margin-top:24px}.hero .txt{padding:48px 22px 48px}.panel{padding:40px 22px;min-height:0}.meta{padding:18px 22px}.links{gap:22px;margin-top:32px}.split{grid-template-columns:1fr;gap:28px}
 .row{grid-template-columns:1fr 1fr 1fr 36px}.row>:first-child{grid-column:1/-1}.row.h{display:none}.fields{grid-template-columns:1fr}.oe div{border-left:0;border-top:1px solid var(--line)}.oe div:first-child{border-top:0}}
+@media (max-width:760px){.qrbox{grid-template-columns:1fr;gap:24px}.qr{width:190px;height:190px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a class="logo" href="#topo">EcoLuz</a>
-<div class="links"><a href="#topo" aria-current="page">Início</a><a href="#projeto">Projeto</a><a href="#calculadora">Calculadora</a><a href="#conta">Conta de luz</a><a href="#seguranca">Segurança</a><a href="#conforto">Conforto</a><a href="#extensao">Extensão</a></div></div></nav>
+<div class="links"><a href="#topo" aria-current="page">Início</a><a href="#projeto">Projeto</a><a href="#calculadora">Calculadora</a><a href="#conta">Conta de luz</a><a href="#seguranca">Segurança</a><a href="#conforto">Conforto</a><a href="#cartilha">Cartilha</a><a href="#extensao">Extensão</a></div></div></nav>
 
 <header class="hero" id="topo">
 <div class="txt"><h1>EcoLuz: energia e conforto para todos</h1>
 <p class="lead">Uma plataforma comunitária que ajuda famílias de Itajaí/SC a entender a conta de luz e deixar a casa mais fresca.</p>
 <div class="btns"><a class="btn p" href="#calculadora">Calcular consumo</a><a class="btn l" href="#conta">Ver Tarifa Social</a></div></div>
-<div class="panel"><div><small>Tarifa Social de Energia</small><div class="big">80 kWh</div><p>por mês com 100% de desconto para famílias de baixa renda do CadÚnico.</p>
-<div class="pbar" aria-hidden="true"><i></i></div></div>
-<div class="facts"><div><b>30</b><span>famílias participantes</span></div><div><b>4</b><span>oficinas práticas</span></div></div></div>
+<div class="panel"><div><small>O projeto</small><div class="big">30</div><p>famílias de Itajaí/SC aprendendo a ler a conta de luz, economizar energia e deixar a casa mais fresca.</p>
+<ul class="pl"><li><a href="#calculadora"><span>Calculadora de consumo</span><span aria-hidden="true">→</span></a></li><li><a href="#conta"><span>Conta de luz e Tarifa Social</span><span aria-hidden="true">→</span></a></li><li><a href="#seguranca"><span>Checklist de segurança</span><span aria-hidden="true">→</span></a></li><li><a href="#cartilha"><span>Cartilha e QR code</span><span aria-hidden="true">→</span></a></li></ul></div>
+<div class="facts"><div><b>4</b><span>oficinas práticas</span></div><div><b>1</b><span>cartilha impressa com QR code</span></div></div></div>
 </header>
 <p class="meta">Projeto de Extensão (PCEU) · Engenharia de Computação · Escola Politécnica, Univali · Bairro Cordeiros, Itajaí/SC</p>
 
@@ -176,7 +186,16 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.85rem;col
 <li>Combine uma meta pequena por família no plano de ação e acompanhe na próxima fatura.</li></ul>
 </div></section>
 
-<section id="extensao" class="t"><div class="wrap split">
+<section id="cartilha" class="t"><div class="wrap split">
+<header><h2>Cartilha e QR code</h2><p>O mesmo conteúdo do site em papel, para quem tem pouca internet.</p></header>
+<div class="qrbox">
+<div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code para https://eduardaam0rim.github.io/ecoluz/"><rect x="-2" y="-2" width="33" height="33" fill="#fff"/><path fill="#141414" d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h2v1h-2zM13 0h1v1h-1zM15 0h2v1h-2zM18 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM19 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM14 2h2v1h-2zM17 2h4v1h-4zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h2v1h-2zM11 3h1v1h-1zM13 3h2v1h-2zM16 3h1v1h-1zM18 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h4v1h-4zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h3v1h-3zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h2v1h-2zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM11 7h2v1h-2zM17 7h2v1h-2zM20 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM14 8h2v1h-2zM17 8h1v1h-1zM20 8h6v1h-6zM28 8h1v1h-1zM0 9h2v1h-2zM3 9h2v1h-2zM8 9h2v1h-2zM12 9h1v1h-1zM14 9h3v1h-3zM21 9h8v1h-8zM0 10h9v1h-9zM10 10h6v1h-6zM17 10h2v1h-2zM20 10h3v1h-3zM28 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h2v1h-2zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h2v1h-2zM21 11h1v1h-1zM23 11h1v1h-1zM25 11h1v1h-1zM27 11h2v1h-2zM0 12h1v1h-1zM3 12h1v1h-1zM5 12h2v1h-2zM8 12h1v1h-1zM12 12h3v1h-3zM17 12h1v1h-1zM20 12h2v1h-2zM27 12h1v1h-1zM2 13h3v1h-3zM7 13h3v1h-3zM12 13h1v1h-1zM14 13h5v1h-5zM22 13h7v1h-7zM0 14h1v1h-1zM4 14h4v1h-4zM9 14h1v1h-1zM11 14h5v1h-5zM17 14h1v1h-1zM22 14h1v1h-1zM25 14h2v1h-2zM28 14h1v1h-1zM9 15h2v1h-2zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM21 15h2v1h-2zM27 15h2v1h-2zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h6v1h-6zM12 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM0 17h4v1h-4zM7 17h2v1h-2zM12 17h5v1h-5zM22 17h4v1h-4zM27 17h2v1h-2zM3 18h1v1h-1zM5 18h3v1h-3zM9 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h2v1h-2zM21 18h3v1h-3zM26 18h1v1h-1zM28 18h1v1h-1zM2 19h1v1h-1zM4 19h1v1h-1zM8 19h2v1h-2zM12 19h1v1h-1zM14 19h1v1h-1zM17 19h2v1h-2zM22 19h1v1h-1zM27 19h2v1h-2zM0 20h3v1h-3zM4 20h3v1h-3zM8 20h2v1h-2zM13 20h3v1h-3zM17 20h1v1h-1zM19 20h7v1h-7zM28 20h1v1h-1zM8 21h3v1h-3zM12 21h1v1h-1zM15 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h7v1h-7zM8 22h1v1h-1zM10 22h1v1h-1zM12 22h4v1h-4zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h3v1h-3zM13 23h1v1h-1zM17 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h2v1h-2zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h9v1h-9zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM10 25h2v1h-2zM14 25h5v1h-5zM20 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h2v1h-2zM18 26h4v1h-4zM25 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM12 27h2v1h-2zM15 27h3v1h-3zM20 27h3v1h-3zM25 27h1v1h-1zM27 27h2v1h-2zM0 28h7v1h-7zM8 28h8v1h-8zM17 28h1v1h-1zM20 28h2v1h-2zM23 28h3v1h-3zM27 28h1v1h-1z"/></svg></div>
+<div><h3>Aponte a câmera do celular</h3>
+<p class="mute">O QR code leva direto a este site. Ele também está na contracapa da cartilha impressa, que traz a conta de luz, os gastos dos aparelhos, o checklist de segurança, dicas de conforto e um plano de ação para a família preencher.</p>
+<div class="btns"><a class="btn p" href="cartilha-ecoluz.pdf" download>Baixar a cartilha (PDF)</a><a class="btn l" href="qr-ecoluz.svg" download>Baixar o QR code</a></div></div>
+</div></div></section>
+
+<section id="extensao"><div class="wrap split">
 <header><h2>Como o projeto funciona</h2></header>
 <div>
 <ol class="steps">
@@ -198,7 +217,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.85rem;col
 <p class="mute">Após 30 dias: ao menos 60% das famílias relatam mudança de hábito ou correção de um risco elétrico, e ao menos 20 usam a calculadora.</p></div>
 </div></div></section>
 
-<section><div class="wrap split">
+<section class="t"><div class="wrap split">
 <header><h2>Alinhamento</h2><p>Políticas públicas, ODS e Declaração Universal dos Direitos Humanos.</p></header>
 <div>
 <ul class="list">
@@ -213,7 +232,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.85rem;col
 <tr><td>12 Consumo responsável</td><td>12.8</td><td>Plano de ação familiar e informação acessível</td></tr></tbody></table></div>
 </div></div></section>
 
-<section class="t"><div class="wrap split">
+<section><div class="wrap split">
 <header><h2>Equipe e parcerias</h2></header>
 <div>
 <ul class="list">
@@ -230,7 +249,7 @@ footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.85rem;col
 <tfoot><tr><td colspan="3">Total</td><td>R$ 500,00</td></tr></tfoot></table></div></div>
 </div></div></section>
 
-<section><div class="wrap split">
+<section class="t"><div class="wrap split">
 <header><h2>Referências</h2></header>
 <ul class="refs">
 <li>BRASIL. MMA. Projeto Político Pedagógico aplicado a Centros de Educação Ambiental e Salas Verdes. Brasília, 2005.</li>
