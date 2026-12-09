@@ -252,7 +252,7 @@ document.getElementById("cob").textContent=fmt(pay)+" kWh";document.getElementBy
 var a=document.getElementById("alr");
 if(!s){a.className="alert";a.textContent="Se a sua família está no CadÚnico, pergunte no CRAS de Itajaí se pode receber a Tarifa Social."}
 else if(c<=80){a.className="alert ok";a.textContent="Seu consumo está dentro dos 80 kWh: a energia fica sem custo pela Tarifa Social. Restam "+fmt(80-c)+" kWh de folga."}
-else{a.className="alert";a.textContent="Atenção: você passou "+fmt(c-80)+" kWh dos 80 kWh. Reduzir esse excesso, por exemplo no maior gasto da calculadora, é o caminho mais rápido de economia."}}
+else{a.className="alert";a.textContent="Atenção: seu consumo passou "+fmt(c-80)+" kWh do limite de 80 kWh com desconto. Reduzir esse excesso, por exemplo no maior gasto da calculadora, é o caminho mais rápido de economia."}}
 cons.oninput=function(){manual=true;sim()};document.getElementById("tar").oninput=sim;document.getElementById("soc").onchange=sim;
 document.getElementById("addRow").onclick=function(){addRow(["Novo aparelho",100,1,1]);calc()};
 D.forEach(addRow);calc();
